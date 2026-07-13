@@ -1,0 +1,76 @@
+### API Testing for Task Manager
+### Use VSCode REST Client or import into Postman
+
+@baseUrl = http://localhost:8000
+@username = qatester
+@password = secretpassword
+
+### 1. Health Check
+GET {{baseUrl}}/health
+
+### 2. Login to get JWT Token
+# @name login
+POST {{baseUrl}}/login
+Content-Type: application/x-www-form-urlencoded
+
+username={{username}}&password={{password}}
+
+### Save token to a variable
+@token = {{login.response.body.access_token}}
+
+### 3. Create a New Task
+POST {{baseUrl}}/tasks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "title": "API Test Task",
+    "description": "Created via HTTP file",
+    "priority": "high",
+    "status": "todo"
+}
+
+### 4. Create Task (Missing Title - Should Fail 422)
+POST {{baseUrl}}/tasks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "description": "Missing title",
+    "priority": "low"
+}
+
+### 5. Get All Tasks
+GET {{baseUrl}}/tasks
+Authorization: Bearer {{token}}
+
+### 6. Get Task by ID (Replace 1 with actual ID)
+GET {{baseUrl}}/tasks/1
+Authorization: Bearer {{token}}
+
+### 7. Get Non-existent Task (Should Fail 404)
+GET {{baseUrl}}/tasks/9999
+Authorization: Bearer {{token}}
+
+### 8. Update Task
+PUT {{baseUrl}}/tasks/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "title": "Updated API Test Task",
+    "description": "Updated description",
+    "status": "in-progress",
+    "priority": "medium"
+}
+
+### 9. Delete Task
+DELETE {{baseUrl}}/tasks/1
+Authorization: Bearer {{token}}
+
+### 10. Access Protected Route Without Token (Should Fail 401)
+GET {{baseUrl}}/tasks
+
+### 11. Access Protected Route With Invalid Token (Should Fail 401)
+GET {{baseUrl}}/tasks
+Authorization: Bearer invalid.token.here

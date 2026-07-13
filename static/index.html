@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager QA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login Section -->
+        <div id="login-section" class="section">
+            <h2>Login</h2>
+            <form id="login-form" data-testid="login-form">
+                <div class="form-group">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" data-testid="login-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" data-testid="login-password" required>
+                </div>
+                <button type="submit" id="login-btn" data-testid="login-button">Login</button>
+                <div id="login-error" class="error-message" data-testid="login-error"></div>
+            </form>
+        </div>
+
+        <!-- Dashboard Section -->
+        <div id="dashboard-section" class="section hidden">
+            <div class="header">
+                <h2>Task Dashboard</h2>
+                <button id="logout-btn" data-testid="logout-button">Logout</button>
+            </div>
+
+            <!-- Add Task Form -->
+            <div class="task-form-container">
+                <h3>Add New Task</h3>
+                <form id="add-task-form" data-testid="add-task-form">
+                    <div class="form-row">
+                        <input type="text" id="task-title" placeholder="Task Title" data-testid="task-title-input" required>
+                        <select id="task-priority" data-testid="task-priority-select">
+                            <option value="low">Low Priority</option>
+                            <option value="medium" selected>Medium Priority</option>
+                            <option value="high">High Priority</option>
+                        </select>
+                        <select id="task-status" data-testid="task-status-select">
+                            <option value="todo" selected>To Do</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="done">Done</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <input type="text" id="task-desc" placeholder="Task Description (Optional)" data-testid="task-desc-input">
+                        <button type="submit" id="add-task-btn" data-testid="add-task-button">Add Task</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Task Filter -->
+            <div class="filter-container">
+                <label for="filter-status">Filter by Status:</label>
+                <select id="filter-status" data-testid="filter-status-select">
+                    <option value="all">All</option>
+                    <option value="todo">To Do</option>
+                    <option value="in-progress">In Progress</option>
+                    <option value="done">Done</option>
+                </select>
+            </div>
+
+            <!-- Task List -->
+            <div class="task-list-container">
+                <table id="task-table" data-testid="task-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                            <th>Priority</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="task-tbody" data-testid="task-tbody">
+                        <!-- Tasks will be rendered here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
